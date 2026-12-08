@@ -1,43 +1,35 @@
-# Astro Starter Kit: Minimal
+# portfolio
+
+Personal portfolio of Hüseyin Bartu Kara — Astro + TypeScript + Tailwind CSS, deployed on Netlify.
+
+- Spec: [`SPEC.md`](SPEC.md)
+- Decisions: [`docs/decisions.md`](docs/decisions.md)
+
+## Requirements
+
+- Node 26 (see `.nvmrc`)
+- pnpm (`npm install -g pnpm`; version pinned in `package.json` → `packageManager`)
+
+## Setup
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm exec playwright install chromium   # once, for e2e tests
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Scripts
 
-## 🚀 Project Structure
+| Command          | What it does                                    |
+| ---------------- | ----------------------------------------------- |
+| `pnpm dev`       | Dev server at `http://localhost:4321`           |
+| `pnpm build`     | Production build to `dist/`                     |
+| `pnpm preview`   | Serve the production build                      |
+| `pnpm lint`      | ESLint + Prettier check                         |
+| `pnpm format`    | Format all files with Prettier                  |
+| `pnpm typecheck` | `astro check` (TypeScript + Astro diagnostics)  |
+| `pnpm test:e2e`  | Playwright smoke tests (run `pnpm build` first) |
 
-Inside of your Astro project, you'll see the following folders and files:
+## CI / deploy
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- GitHub Actions (`.github/workflows/ci.yml`): lint → typecheck → build → e2e on pushes to `main` and on pull requests.
+- Netlify deploys `main` through its Git integration (`netlify.toml`).

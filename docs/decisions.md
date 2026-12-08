@@ -67,7 +67,8 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 2026-12-08 · accepted (Netlify pending)
 
 - **Decision:** Node 26 everywhere (local, `.nvmrc`, GitHub Actions, Netlify). If Netlify does not support 26, use the newest LTS it supports there and note it below.
-- **Netlify Node version:** TBD — verify when the site is connected.
+- **Netlify Node version:** Netlify docs say any version `nvm` can install is supported, and `.nvmrc` has the highest precedence — so `.nvmrc` (`26`) is the single source; no `NODE_VERSION` in `netlify.toml`.
+- **To verify on first deploy:** Netlify installs pnpm through corepack, which Node 26 no longer bundles. If the build fails at the pnpm step, change the build command to `npx pnpm@<version> install && npx pnpm@<version> build` (or use the newest LTS that bundles corepack) and record it here.
 
 ### D10 — Playwright browsers
 
