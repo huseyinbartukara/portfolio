@@ -1,0 +1,5 @@
+# Netlify deploys via its Git integration; GitHub Actions only runs checks (docs/decisions.md D6).
+# Node version comes from .nvmrc (highest precedence on Netlify); pnpm version from package.json "packageManager".
+[build]
+  command = "pnpm build"
+  publish = "dist"
