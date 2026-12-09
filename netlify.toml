@@ -1,5 +1,7 @@
 # Netlify deploys via its Git integration; GitHub Actions only runs checks (docs/decisions.md D6).
-# Node version comes from .nvmrc (highest precedence on Netlify); pnpm version from package.json "packageManager".
+# Node version comes from .nvmrc (highest precedence on Netlify).
+# Node 26 ships without corepack, so pnpm runs via npx, pinned to package.json "packageManager" (docs/decisions.md D9).
+# Keep the version below in sync with "packageManager" when pnpm is upgraded.
 [build]
-  command = "pnpm build"
+  command = "npx pnpm@12.26.0 install --frozen-lockfile && npx pnpm@12.26.0 build"
   publish = "dist"
