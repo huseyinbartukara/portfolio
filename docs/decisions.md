@@ -71,6 +71,7 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 - **Netlify Node version:** Netlify docs say any version `nvm` can install is supported, and `.nvmrc` has the highest precedence — so `.nvmrc` (`26`) is the single source; no `NODE_VERSION` in `netlify.toml`.
 - **To verify on first deploy:** Netlify installs pnpm through corepack, which Node 26 no longer bundles. If the build fails at the pnpm step, change the build command to `npx pnpm@<version> install && npx pnpm@<version> build` (or use the newest LTS that bundles corepack) and record it here.
 - **Note (2026-12-09):** Do not wait for a failing deploy: since Netlify has no corepack with Node 26, `netlify.toml` uses from the start `command = "npx pnpm@<version> install && npx pnpm@<version> build"`, where `<version>` is the exact pnpm version the lockfile was created with (currently `12.26.0`, from `package.json` `"packageManager"`; `pnpm-lock.yaml` only records `lockfileVersion: '9.0'`). Keep both in sync when pnpm is upgraded. (`netlify.toml` change is a code change, done in a separate commit.)
+- **Caveat (2026-12-09):** Per Netlify docs, when `pnpm-lock.yaml` exists Netlify runs its own `pnpm install` through corepack **before** the build command, and the docs list no way to skip it. If corepack is unavailable in the build image, that step can fail before the `npx` command runs. Verify on the first real deploy. **Plan B** if it fails there: switch to the newest Node LTS that bundles corepack (`.nvmrc` + GitHub Actions) and record it here.
 
 ### D10 — Playwright browsers
 
