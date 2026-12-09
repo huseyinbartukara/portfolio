@@ -54,6 +54,7 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 - **Decision:** Production deploys only from `main`. If free-tier credits are tight, disable or limit deploy previews / branch deploys.
 - **Rationale:** Every CMS save is a commit → a deploy; the free tier must last the whole month.
 - **Free-tier numbers:** TBD — record the real values when the Netlify account is created (monthly credits/build minutes, cost per production deploy, cost per preview deploy).
+- **Note (2026-12-09):** Deploy previews and branch deploys are **off by default**; enable them only temporarily when needed. In the CMS, batch changes and publish them together (one commit/deploy for several edits) instead of saving each small change separately.
 
 ### D8 — Lint and format scripts
 
@@ -69,6 +70,7 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 - **Decision:** Node 26 everywhere (local, `.nvmrc`, GitHub Actions, Netlify). If Netlify does not support 26, use the newest LTS it supports there and note it below.
 - **Netlify Node version:** Netlify docs say any version `nvm` can install is supported, and `.nvmrc` has the highest precedence — so `.nvmrc` (`26`) is the single source; no `NODE_VERSION` in `netlify.toml`.
 - **To verify on first deploy:** Netlify installs pnpm through corepack, which Node 26 no longer bundles. If the build fails at the pnpm step, change the build command to `npx pnpm@<version> install && npx pnpm@<version> build` (or use the newest LTS that bundles corepack) and record it here.
+- **Note (2026-12-09):** Do not wait for a failing deploy: since Netlify has no corepack with Node 26, `netlify.toml` uses from the start `command = "npx pnpm@<version> install && npx pnpm@<version> build"`, where `<version>` is the exact pnpm version the lockfile was created with (currently `12.26.0`, from `package.json` `"packageManager"`; `pnpm-lock.yaml` only records `lockfileVersion: '9.0'`). Keep both in sync when pnpm is upgraded. (`netlify.toml` change is a code change, done in a separate commit.)
 
 ### D10 — Playwright browsers
 
@@ -83,3 +85,60 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 - **Decision:** `typescript@~6.0` instead of the latest 7.x (native port).
 - **Rationale:** `@astrojs/check` (Volar) needs `<7`, `typescript-eslint` 8.x needs `<6.1`. Revisit when both support TS 7 (`pnpm peers check` must stay clean).
+
+### D12 — Featured projects: single source `projects.featured`
+
+2026-12-09 · accepted
+
+- **Decision:** The Home page shows exactly 3 projects, selected only from `projects.featured`. The `settings` collection has no featured list. Drafts are never selected. More than 3 featured → the 3 newest featured; fewer than 3 → fill up to 3 with the newest non-featured projects. "Newest" = `date` descending. If fewer than 3 projects exist in total, show all of them.
+- **Rationale:** One source of truth avoids conflicts between two lists; the fallback keeps the Home layout complete without manual curation.
+
+### D13 — Fonts: self-hosted Inter + JetBrains Mono
+
+2026-12-09 · accepted
+
+- **Decision:** Inter (text) and JetBrains Mono (labels/metadata/code), self-hosted from the repo/build output. No Google Fonts CDN or other third-party font requests.
+- **Rationale:** GDPR (no IP transfer to Google), no extra DNS/connection cost, better Lighthouse scores.
+
+### D14 — Images in `src/assets`
+
+2026-12-09 · accepted
+
+- **Decision:** Project images (cover, gallery) and CMS uploads go to `src/assets` and are rendered through `astro:assets` (responsive sizes, WebP/AVIF). No `public/uploads`.
+- **Rationale:** Gallery photos can be large; build-time optimization is needed for Lighthouse ≥ 90.
+
+### D15 — Body format: plain Markdown
+
+2026-12-09 · accepted
+
+- **Decision:** Project body is plain Markdown (`.md`). No MDX.
+- **Rationale:** The CMS produces plain Markdown; no components in content means simpler schemas and no CMS/MDX mismatch.
+
+### D16 — One slug for all locales
+
+2026-12-09 · accepted
+
+- **Decision:** Each project has one `slug` shared by all locales: `/projects/<slug>`, `/de/projects/<slug>`, `/tr/projects/<slug>`.
+- **Rationale:** Simple routing; the language switcher only swaps the locale prefix; no slug mapping per locale.
+
+### D17 — YouTube: click-to-load facade
+
+2026-12-09 · accepted
+
+- **Decision:** YouTube videos are shown as a click-to-load facade (thumbnail + play button). Only after a click is the iframe loaded, from `youtube-nocookie.com`.
+- **Rationale:** No requests to YouTube before user consent (privacy/GDPR) and no heavy iframe on page load (Lighthouse).
+
+### D18 — Lighthouse enforced in CI
+
+2026-12-09 · accepted
+
+- **Decision:** GitHub Actions runs `@lhci/cli` on Home and one project detail page with mobile settings; the job fails if Performance, Accessibility, Best Practices or SEO is < 90. Added in M5.
+- **Rationale:** DoD #6 is checked on every PR instead of manually; regressions are caught early.
+
+### D19 — CV PDF check for phone/address
+
+2026-12-09 · accepted
+
+- **Decision:** In M5, add a CI step that extracts text from every PDF under `public/` with `pdftotext` and fails on regex matches for phone numbers or a home address (along with the existing scan of other public files).
+- **Rationale:** DoD #9; CV PDFs are uploaded via the admin panel and a plain grep does not read PDF text.
+- **Risk:** The repository is public (D5). A PDF with personal data that is committed by mistake stays in Git history even after CI fails and the file is removed; it would need a history rewrite (and may already be cached/forked). Check CV PDFs before uploading; CI is the safety net, not the primary control.
