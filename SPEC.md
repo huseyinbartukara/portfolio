@@ -14,7 +14,7 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 - **Pages** (each in EN / DE / TR):
   - Home: hero (name, role line, short pitch), featured projects (3, selection rule in D12), CTA buttons (Projects, CV, Contact).
-  - About: short bio, journey timeline (web/mobile developer → M.Sc. Embedded), skills grouped (Embedded / Web & Mobile / Tools), optional profile photo.
+  - About: short bio, journey timeline (web/mobile developer → M.Sc. Embedded), skills grouped (Embedded / Web & Mobile / Tools), optional profile photo (About only, D20).
   - Projects list: cards with cover image, title, short summary, tags, status; filter by category (Embedded / Web / Mobile / All).
   - Project detail: title, summary, cover, metadata (category, status, date, tech tags, related TU course), rich body (plain Markdown, D15) with syntax-highlighted code blocks, photo gallery with lightbox, repo link (GitHub or GitLab), optional live demo link, optional YouTube embed (click-to-load facade, D17).
   - Contact: email, LinkedIn, GitHub (no form). Also in footer.
@@ -26,7 +26,7 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
   - Content: EN required; DE/TR optional per entry. Missing translation → show EN content with a small "Not available in German/Turkish" note.
   - Language switcher keeps the current page. `hreflang` + `lang` attributes set.
 - **Admin (CMS):** Sveltia CMS at `/admin`, GitHub backend, i18n enabled (multiple files or single-file per entry), collections: `projects`, `pages/about` (singleton), `settings` (social links, CV files). Image uploads go to the repo under `src/assets` (D14). Usable on mobile.
-- **Design:** dark, technical/engineering theme: near-black background, one accent color (e.g. cyan or amber), monospace font for labels/metadata (self-hosted Inter + JetBrains Mono, D13), subtle grid or circuit-trace background motif, generous spacing. Fully responsive (320 px → desktop). Respects `prefers-reduced-motion`.
+- **Design:** dark, technical/engineering theme: near-black background, one accent color (green `#4ADE80`, D21), monospace font for labels/metadata (self-hosted Inter + JetBrains Mono, D13), subtle grid or circuit-trace background motif, generous spacing. Fully responsive (320 px → desktop). Respects `prefers-reduced-motion`.
 - **Hosting:** Netlify free tier, new account, default `*.netlify.app` subdomain.
 
 ### Later
@@ -87,8 +87,8 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 ## 5. Milestones
 
-1. **M1 — Scaffold & quality gates:** Astro + TS + Tailwind, ESLint/Prettier, `astro check`, Playwright with one smoke test, GitHub Actions workflow, Netlify deploy of a placeholder page.
-2. **M2 — Design system & layout:** dark technical theme tokens, fonts, base layout, header/nav, footer, language switcher, i18n routing and UI string files (EN/DE/TR), 404.
+1. **M1 — Scaffold & quality gates:** Astro + TS + Tailwind, ESLint/Prettier, `astro check`, Playwright with one smoke test, GitHub Actions workflow, Netlify config (`netlify.toml`). The first Netlify deploy is moved to the end of M2 (D22).
+2. **M2 — Design system & layout:** dark technical theme tokens, fonts, base layout, header/nav, footer, language switcher, i18n routing and UI string files (EN/DE/TR), 404. Reviewed locally (`astro dev`) at 360/768/1280 px, then first Netlify deploy (D22).
 3. **M3 — Content model & pages:** `projects` collection + schema, sample projects (1 embedded, 1 web, 1 mobile), Projects list with filter, Project detail (gallery, code, links, YouTube), Home, About, Contact; EN fallback logic.
 4. **M4 — Admin panel:** Sveltia CMS config for all collections with i18n, media folder, Cloudflare Worker OAuth, end-to-end test of adding a project from desktop and phone.
 5. **M5 — CV, SEO & polish:** CV per locale with fallback, meta/OG tags, sitemap, robots, hreflang, image optimization, accessibility pass, Lighthouse ≥ 90, final content (EN; DE/TR where ready).
@@ -97,8 +97,8 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 | Milestone | Checks                                                                                                                                                                                                                                                  |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1        | `pnpm lint`, `pnpm typecheck` (`astro check`), `pnpm build`, `pnpm test:e2e` all pass locally and in Actions; Netlify URL loads.                                                                                                                        |
-| M2        | Browser check at 360/768/1280 px; e2e: `/`, `/de/`, `/tr/` return 200 and have correct `lang`; switcher keeps path.                                                                                                                                     |
+| M1        | `pnpm lint`, `pnpm typecheck` (`astro check`), `pnpm build`, `pnpm test:e2e` all pass locally and in Actions.                                                                                                                                           |
+| M2        | Browser check at 360/768/1280 px; e2e: `/`, `/de/`, `/tr/` return 200 and have correct `lang`; switcher keeps path; after local approval, Netlify URL loads (D22).                                                                                      |
 | M3        | e2e: list shows 3 sample projects, filter works, detail page renders gallery + highlighted code; DE page with missing translation shows fallback note. `pnpm build` fails on invalid frontmatter (schema check).                                        |
 | M4        | Manual: log in at `/admin`, create a draft project with photos, publish → commit appears in GitHub → Netlify redeploys → project visible. Repeat once from phone.                                                                                       |
 | M5        | e2e: CV link per locale points to correct PDF (fallback EN); Lighthouse mobile ≥ 90 enforced by `@lhci/cli` in Actions (D18); `sitemap.xml` and `hreflang` present; CI scans `public/` files and PDF text (`pdftotext`) for phone/address → none (D19). |
@@ -107,8 +107,6 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 Each question is tagged with the milestone it blocks and must be resolved (and recorded in `docs/decisions.md`) before that milestone starts.
 
-- **[M2]** Accent color: cyan vs. amber vs. green (decide with 2–3 mockups).
-- **[M2]** Profile photo: on About only (recommended), or also on Home?
 - **[M3]** Are gallery captions i18n, and does the `summary ≤ 160 chars` limit apply to every locale?
 - **[M3]** Drafts: hidden in production — are they visible in Netlify deploy previews?
 - **[M4]** Sveltia auth needs a Cloudflare account for `sveltia-cms-auth`: which account, who creates it?
@@ -116,4 +114,4 @@ Each question is tagged with the milestone it blocks and must be resolved (and r
 - **[M5]** DE/TR CV translation: who reviews the German version for correctness?
 - **[Later]** Impressum/Datenschutz: is it really only required with a custom domain or analytics? Check German requirements.
 
-Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19.
+Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21.

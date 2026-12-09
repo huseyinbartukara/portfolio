@@ -143,3 +143,25 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 - **Decision:** In M5, add a CI step that extracts text from every PDF under `public/` with `pdftotext` and fails on regex matches for phone numbers or a home address (along with the existing scan of other public files).
 - **Rationale:** DoD #9; CV PDFs are uploaded via the admin panel and a plain grep does not read PDF text.
 - **Risk:** The repository is public (D5). A PDF with personal data that is committed by mistake stays in Git history even after CI fails and the file is removed; it would need a history rewrite (and may already be cached/forked). Check CV PDFs before uploading; CI is the safety net, not the primary control.
+
+### D20 — Profile photo on About only
+
+2026-12-09 · accepted
+
+- **Decision:** The optional profile photo is shown only on the About page, not on Home.
+- **Rationale:** The Home hero stays focused on role, pitch and featured projects (recruiters skim in < 60 s); one less large image above the fold helps Lighthouse.
+
+### D21 — Accent color: green
+
+2026-12-09 · accepted
+
+- **Decision:** One accent color, green `#4ADE80`, on the near-black background. Chosen from three Home mockups (cyan `#22D3EE`, amber `#F5B841`, green `#4ADE80`). The exact shade may be tuned when the M2 theme tokens are built; any change is recorded here.
+- **Rationale:** Fits the embedded/terminal look; high contrast on the dark background (about 11:1). Green also reads as "success", so status (planned / in-progress / done) is never shown by color alone; it always has a text label (also needed for red-green color blindness).
+
+### D22 — First Netlify deploy at the end of M2
+
+2026-12-09 · accepted
+
+- **Decision:** The first Netlify deploy moves from M1 to the end of M2. M2 is first reviewed locally with `astro dev` at 360/768/1280 px; the site is deployed only after the design is approved.
+- **Rationale:** The owner wants to see and approve the design locally before publishing anything.
+- **Pending until then:** D9 (Netlify corepack / `npx pnpm` check, plan B) and D7 (free-tier numbers) are verified on this first deploy.
