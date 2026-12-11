@@ -1,0 +1,32 @@
+---
+import { getLocale, useTranslations } from "../i18n/utils";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { socialLinks } from "../lib/settings";
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<BaseLayout title={t("nav.contact")} description={t("contact.intro")}>
+  <header class="flex flex-col gap-3 pb-10">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">// contact</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{t("nav.contact")}</h1>
+    <p class="max-w-prose text-lg text-muted">{t("contact.intro")}</p>
+  </header>
+
+  <ul class="grid max-w-3xl gap-4 sm:grid-cols-3" data-contact-links>
+    {socialLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          rel={link.id === "email" ? undefined : "me noopener"}
+          class="group flex h-full flex-col gap-1 rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/60"
+        >
+          <span class="font-mono text-xs tracking-widest text-subtle uppercase">{link.label}</span>
+          <span class="font-mono text-sm break-all text-fg group-hover:text-accent">
+            {link.text}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

@@ -1,14 +1,30 @@
 ---
-// Site footer. Social links come from the CMS `settings` collection in M4.
+// Site footer with social links (SPEC: Contact links also in footer).
 import { getLocale, useTranslations } from "../i18n/utils";
+import { socialLinks } from "../lib/settings";
 
 const t = useTranslations(getLocale(Astro.currentLocale));
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
-  <div class="mx-auto flex max-w-page flex-col gap-2 px-5 py-6 font-mono text-xs text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
+  <div class="mx-auto flex max-w-page flex-col gap-4 px-5 py-6 font-mono text-xs text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
     <p>© {year} Hüseyin Bartu Kara</p>
+    <nav aria-label={t("footer.social")}>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {socialLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              rel={link.id === "email" ? undefined : "me noopener"}
+              class="transition-colors hover:text-accent"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <p>
       <span class="text-accent">$</span>
       {t("footer.builtWith")}
