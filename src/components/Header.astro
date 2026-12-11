@@ -1,0 +1,62 @@
+---
+// Site header with primary navigation. Strings move to the i18n files in PR 2.
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-page items-center justify-between px-5 sm:px-8">
+    <a href="/" class="font-mono text-sm font-medium tracking-widest text-accent uppercase">
+      // HBK
+    </a>
+
+    <nav aria-label="Main" class="hidden sm:block">
+      <ul class="flex items-center gap-6 font-mono text-sm">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class="text-muted transition-colors hover:text-fg aria-[current=page]:text-accent"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="group relative sm:hidden">
+      <summary class="cursor-pointer list-none rounded-sm border border-line px-3 py-1.5 font-mono text-xs text-muted [&::-webkit-details-marker]:hidden">
+        <span class="group-open:hidden">Menu</span>
+        <span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav
+        aria-label="Main"
+        class="absolute right-0 mt-2 w-48 rounded-md border border-line bg-surface p-2 shadow-lg"
+      >
+        <ul class="flex flex-col font-mono text-sm">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class="block rounded-sm px-3 py-2 text-muted hover:bg-surface-2 hover:text-fg aria-[current=page]:text-accent"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

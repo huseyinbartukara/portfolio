@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens — dark technical theme (SPEC §2 Design, D21).
+ * Use them as Tailwind utilities: bg-bg, bg-surface, border-line,
+ * text-fg, text-muted, text-subtle, text-accent, font-sans, font-mono.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --color-bg: #0a0b0d;
+  --color-surface: #121418;
+  --color-surface-2: #1a1d23;
+  --color-line: #262a31;
+  --color-fg: #e6e8eb;
+  --color-muted: #9aa1ab;
+  --color-subtle: #6b727d;
+  --color-accent: #4ade80;
+  --color-accent-dim: #22c55e;
+  --color-accent-ink: #052e16;
+
+  --container-page: 72rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    /* Subtle engineering grid, fades out towards the bottom. */
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

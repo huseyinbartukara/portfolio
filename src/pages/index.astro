@@ -1,25 +1,17 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Temporary M1 placeholder; replaced by the real Home page in M3.
-const title = "Hüseyin Bartu Kara — Portfolio";
+// Temporary placeholder; replaced by the real Home page in M3.
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Portfolio of Hüseyin Bartu Kara — coming soon." />
-    <title>{title}</title>
-  </head>
-  <body class="min-h-screen bg-neutral-950 font-sans text-neutral-100 antialiased">
-    <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6">
-      <p class="font-mono text-sm tracking-widest text-cyan-400 uppercase">// portfolio v2</p>
-      <h1 class="text-4xl font-bold sm:text-5xl">Hüseyin Bartu Kara</h1>
-      <p class="text-lg text-neutral-400">Embedded systems &amp; web/mobile developer.</p>
-      <p class="font-mono text-sm text-neutral-500">Coming soon.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="Hüseyin Bartu Kara — Portfolio"
+  description="Portfolio of Hüseyin Bartu Kara — coming soon."
+>
+  <section class="flex flex-col gap-4 py-12 sm:py-20">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">// portfolio v2</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Hüseyin Bartu Kara</h1>
+    <p class="max-w-prose text-lg text-muted">Embedded systems &amp; web/mobile developer.</p>
+    <p class="font-mono text-sm text-subtle">Coming soon.</p>
+  </section>
+</BaseLayout>
