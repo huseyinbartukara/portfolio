@@ -70,4 +70,37 @@ const projectTranslations = defineCollection({
   }),
 });
 
-export const collections = { projects, projectTranslations };
+/**
+ * About page, one file per locale: src/content/about/<en|de|tr>.md.
+ * The Markdown body is the bio. DE/TR files are optional (EN fallback).
+ */
+const about = defineCollection({
+  loader: glob({ pattern: "{en,de,tr}.md", base: "./src/content/about" }),
+  schema: ({ image }) =>
+    z.object({
+      headline: z.string().min(1),
+      timeline: z
+        .array(
+          z.object({
+            period: z.string().optional(),
+            title: z.string().min(1),
+            place: z.string().optional(),
+            text: z.string().optional(),
+          }),
+        )
+        .default([]),
+      skills: z
+        .array(
+          z.object({
+            group: z.string().min(1),
+            items: z.array(z.string()).min(1),
+          }),
+        )
+        .default([]),
+      // Optional profile photo, About page only (D20).
+      photo: image().optional(),
+      photoAlt: z.string().optional(),
+    }),
+});
+
+export const collections = { projects, projectTranslations, about };

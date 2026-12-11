@@ -92,3 +92,16 @@ export async function getProjectPaths(locale: Locale) {
     props: { project },
   }));
 }
+
+/**
+ * Home page selection (D12): up to 3 projects, featured first, newest `date`
+ * first, filled up with the newest non-featured ones. Drafts never appear.
+ */
+export async function getFeaturedProjects(locale: Locale, count = 3): Promise<LocalizedProject[]> {
+  const byDate = (a: LocalizedProject, b: LocalizedProject) =>
+    b.data.date.getTime() - a.data.date.getTime();
+  const published = (await getProjects(locale)).filter((p) => !p.data.draft).sort(byDate);
+  const featured = published.filter((p) => p.data.featured);
+  const others = published.filter((p) => !p.data.featured);
+  return [...featured, ...others].slice(0, count);
+}

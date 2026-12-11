@@ -1,16 +1,70 @@
 ---
-// Temporary Home placeholder, shared by all locales; replaced in M3.
-import { getLocale, useTranslations } from "../i18n/utils";
+import ProjectCard from "../components/projects/ProjectCard.astro";
+import { getLocale, localizePath, useTranslations } from "../i18n/utils";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getFeaturedProjects } from "../lib/projects";
 
-const t = useTranslations(getLocale(Astro.currentLocale));
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const featured = await getFeaturedProjects(locale);
+
+const button =
+  "inline-flex items-center gap-2 rounded-sm border px-5 py-2.5 font-mono text-sm transition-colors";
 ---
 
 <BaseLayout>
-  <section class="flex flex-col gap-4 py-12 sm:py-20">
-    <p class="font-mono text-sm tracking-widest text-accent uppercase">// portfolio v2</p>
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Hüseyin Bartu Kara</h1>
-    <p class="max-w-prose text-lg text-muted">{t("home.tagline")}</p>
-    <p class="font-mono text-sm text-subtle">{t("common.comingSoon")}</p>
+  <section class="flex flex-col gap-6 py-10 sm:py-20">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">// hello, world</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">Hüseyin Bartu Kara</h1>
+    <p class="font-mono text-base text-fg sm:text-lg">
+      <span class="text-accent" aria-hidden="true">
+        &gt;
+      </span>
+      {t("home.tagline")}
+    </p>
+    <p class="max-w-prose text-lg text-muted">{t("home.pitch")}</p>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <a
+        href={localizePath(locale, "/projects")}
+        class:list={[button, "border-accent bg-accent text-accent-ink hover:bg-accent-dim"]}
+      >
+        {t("home.ctaProjects")} <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href={localizePath(locale, "/contact")}
+        class:list={[button, "border-line text-fg hover:border-accent hover:text-accent"]}
+      >
+        {t("home.ctaContact")}
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="featured-heading" class="flex flex-col gap-6 py-10">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="featured-heading" class="font-mono text-sm tracking-widest text-subtle uppercase">
+        {t("home.featured")}
+      </h2>
+      {featured.length > 0 && (
+        <a
+          href={localizePath(locale, "/projects")}
+          class="font-mono text-sm text-muted transition-colors hover:text-accent"
+        >
+          {t("home.allProjects")} <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </div>
+    {featured.length === 0 ? (
+      <p class="rounded-lg border border-dashed border-line p-8 text-center font-mono text-sm text-muted">
+        {t("home.featuredEmpty")}
+      </p>
+    ) : (
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-featured>
+        {featured.map((project) => (
+          <li>
+            <ProjectCard project={project} headingLevel={3} />
+          </li>
+        ))}
+      </ul>
+    )}
   </section>
 </BaseLayout>
