@@ -198,3 +198,10 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 - **Decision:** `draft: true` means the entry is not ready to publish (unfinished text, missing photos): it is never built in production, but is shown with a visible "DRAFT" label in `astro dev` and Netlify deploy previews / branch deploys (Netlify `CONTEXT` ≠ `production`). A project that is actually being worked on uses `status: in-progress` and is public with an "In progress" label (text, not color only, D21). M3 sample content includes one draft project to test this.
 - **Rationale:** The owner wants ongoing work to be visible as "in progress", which is what `status` is for; `draft` only hides unfinished content. Deploy previews cost no credits (D7), so drafts can be reviewed there before publishing.
+
+### D27 — No sample projects on the live site; e2e uses fixtures
+
+2026-12-11 · accepted
+
+- **Decision:** The live site starts with no projects; the owner adds real ones over time. Until then the Projects page and the Home featured section show an empty state. Sample projects (embedded, web, mobile, one draft; DE/TR translations partly missing) live in `tests/fixtures/projects` with placeholder images. `src/content.config.ts` reads `PROJECTS_DIR` (default `src/content/projects`); Playwright builds with `PROJECTS_DIR=./tests/fixtures/projects` into `dist-e2e/` and tests that build. Content files: `<root>/en/<slug>.md` (all fields, collection `projects`) and `<root>/<de|tr>/<slug>.md` (translatable fields only, collection `projectTranslations`).
+- **Rationale:** No fake content in public, while M3 features (list, filter, detail, fallback, drafts) are still tested end to end. The per-locale folder layout is provisional until the Sveltia i18n structure is decided in M4 (SPEC §7); only `src/content.config.ts` and `src/lib/projects.ts` depend on it.
