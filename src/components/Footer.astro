@@ -1,0 +1,17 @@
+---
+// Site footer. Social links come from the CMS `settings` collection in M4.
+import { getLocale, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-page flex-col gap-2 px-5 py-6 font-mono text-xs text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <p>© {year} Hüseyin Bartu Kara</p>
+    <p>
+      <span class="text-accent">$</span>
+      {t("footer.builtWith")}
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+---
+// Temporary Home placeholder, shared by all locales; replaced in M3.
+import { getLocale, useTranslations } from "../i18n/utils";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<BaseLayout>
+  <section class="flex flex-col gap-4 py-12 sm:py-20">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">// portfolio v2</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Hüseyin Bartu Kara</h1>
+    <p class="max-w-prose text-lg text-muted">{t("home.tagline")}</p>
+    <p class="font-mono text-sm text-subtle">{t("common.comingSoon")}</p>
+  </section>
+</BaseLayout>

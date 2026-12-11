@@ -1,0 +1,35 @@
+---
+// Text switcher "EN · DE · TR". Keeps the current path and only swaps the
+// locale prefix (D16). No JavaScript.
+import { languageNames, locales } from "../i18n/ui";
+import { getLocale, localizePath, stripLocale, useTranslations } from "../i18n/utils";
+
+const current = getLocale(Astro.currentLocale);
+const t = useTranslations(current);
+const path = stripLocale(Astro.url.pathname);
+---
+
+<nav aria-label={t("lang.label")}>
+  <ul class="flex items-center font-mono text-xs">
+    {locales.map((locale, i) => (
+      <li class="flex items-center">
+        {i > 0 && (
+          <span aria-hidden="true" class="px-1.5 text-subtle">
+            ·
+          </span>
+        )}
+        <a
+          href={localizePath(locale, path)}
+          hreflang={locale}
+          lang={locale}
+          aria-current={locale === current ? "true" : undefined}
+          title={languageNames[locale]}
+          class="text-muted uppercase transition-colors hover:text-fg aria-[current=true]:text-accent"
+        >
+          <span class="sr-only">{languageNames[locale]}</span>
+          <span aria-hidden="true">{locale}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
