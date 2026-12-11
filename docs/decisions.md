@@ -184,3 +184,17 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 - **Decision:** Astro i18n routing with `defaultLocale: "en"` and `prefixDefaultLocale: false`: English at `/…`, German at `/de/…`, Turkish at `/tr/…`. UI strings live in `src/i18n/ui.ts` (English keys are the source of truth; missing keys fail `astro check`). Each locale has a 404 page; Netlify serves `/de/404/` and `/tr/404/` for missing paths under those prefixes (`netlify.toml`), the root `404.html` otherwise. On 404 pages the language switcher links to the locale homes.
 - **Rationale:** Clean English URLs, one slug per page (D16), and the language switcher only swaps the prefix. Netlify 404 rules only apply when no file exists (shadowing), so real pages are never affected.
+
+### D25 — Gallery captions and summary limit
+
+2026-12-11 · accepted
+
+- **Decision:** Gallery captions are i18n but optional: each locale may have its own caption; if a DE/TR caption is empty, the English one is shown. The `summary ≤ 160 chars` limit applies to every locale and is enforced by the content schema.
+- **Rationale:** Less work for photos that need no translation. The summary is also the page meta description; longer text is cut off in search results (German tends to run longer, so keep it short).
+
+### D26 — Drafts vs. in-progress projects
+
+2026-12-11 · accepted
+
+- **Decision:** `draft: true` means the entry is not ready to publish (unfinished text, missing photos): it is never built in production, but is shown with a visible "DRAFT" label in `astro dev` and Netlify deploy previews / branch deploys (Netlify `CONTEXT` ≠ `production`). A project that is actually being worked on uses `status: in-progress` and is public with an "In progress" label (text, not color only, D21). M3 sample content includes one draft project to test this.
+- **Rationale:** The owner wants ongoing work to be visible as "in progress", which is what `status` is for; `draft` only hides unfinished content. Deploy previews cost no credits (D7), so drafts can be reviewed there before publishing.

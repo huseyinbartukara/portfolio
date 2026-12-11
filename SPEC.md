@@ -63,15 +63,15 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 ### Content model — `projects`
 
-- `title` (i18n), `slug` (one slug for all locales, D16), `summary` (i18n, ≤ 160 chars), `body` (i18n, Markdown)
+- `title` (i18n), `slug` (one slug for all locales, D16), `summary` (i18n, ≤ 160 chars in every locale, D25), `body` (i18n, Markdown)
 - `category`: `embedded | web | mobile`
 - `status`: `planned | in-progress | done`
 - `date` (start), `updated` (optional)
 - `tags`: string[] (tech, e.g. `STM32`, `CAN`, `React`)
 - `course` (optional): related TU course (e.g. "HW/SW Codesign")
-- `cover`: image, `gallery`: image[] with captions (i18n)
+- `cover`: image, `gallery`: image[] with optional captions (i18n, English fallback, D25)
 - `repoUrl` (GitHub/GitLab), `demoUrl` (optional), `youtubeId` (optional)
-- `featured`: boolean (single source for Home featured projects, D12), `draft`: boolean (drafts not built in production)
+- `featured`: boolean (single source for Home featured projects, D12), `draft`: boolean (hidden in production, shown with a "DRAFT" label in dev and deploy previews, D26; not the same as `status: in-progress`)
 
 ## 4. Definition of done (MVP)
 
@@ -107,11 +107,9 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 Each question is tagged with the milestone it blocks and must be resolved (and recorded in `docs/decisions.md`) before that milestone starts.
 
-- **[M3]** Are gallery captions i18n, and does the `summary ≤ 160 chars` limit apply to every locale?
-- **[M3]** Drafts: hidden in production — are they visible in Netlify deploy previews?
 - **[M4]** Sveltia auth needs a Cloudflare account for `sveltia-cms-auth`: which account, who creates it?
 - **[M4]** Sveltia i18n file structure: one file per locale vs. one file with all locales (decide after testing the editor on mobile).
 - **[M5]** DE/TR CV translation: who reviews the German version for correctness?
 - **[Later]** Impressum/Datenschutz: is it really only required with a custom domain or analytics? Check German requirements.
 
-Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21.
+Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21; gallery captions and summary limit → D25; drafts in previews → D26.
