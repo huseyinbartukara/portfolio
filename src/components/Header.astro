@@ -1,55 +1,41 @@
 ---
-// Site header with primary navigation. Strings move to the i18n files in PR 2.
+// Site header with primary navigation and language switcher.
+import { getLocale, localizePath, stripLocale, useTranslations } from "../i18n/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { path: "/", label: t("nav.home") },
+  { path: "/projects", label: t("nav.projects") },
+  { path: "/about", label: t("nav.about") },
+  { path: "/contact", label: t("nav.contact") },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isActive = (href: string) =>
-  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+const currentPath = stripLocale(Astro.url.pathname).replace(/\/$/, "") || "/";
+const isActive = (path: string) =>
+  path === "/" ? currentPath === "/" : currentPath.startsWith(path);
 ---
 
 <header class="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
-  <div class="mx-auto flex h-14 max-w-page items-center justify-between px-5 sm:px-8">
-    <a href="/" class="font-mono text-sm font-medium tracking-widest text-accent uppercase">
+  <div class="mx-auto flex h-14 max-w-page items-center justify-between gap-4 px-5 sm:px-8">
+    <a
+      href={localizePath(locale, "/")}
+      class="font-mono text-sm font-medium tracking-widest text-accent uppercase"
+    >
       // HBK
     </a>
 
-    <nav aria-label="Main" class="hidden sm:block">
-      <ul class="flex items-center gap-6 font-mono text-sm">
-        {navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              class="text-muted transition-colors hover:text-fg aria-[current=page]:text-accent"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <details class="group relative sm:hidden">
-      <summary class="cursor-pointer list-none rounded-sm border border-line px-3 py-1.5 font-mono text-xs text-muted [&::-webkit-details-marker]:hidden">
-        <span class="group-open:hidden">Menu</span>
-        <span class="hidden group-open:inline">Close</span>
-      </summary>
-      <nav
-        aria-label="Main"
-        class="absolute right-0 mt-2 w-48 rounded-md border border-line bg-surface p-2 shadow-lg"
-      >
-        <ul class="flex flex-col font-mono text-sm">
+    <div class="flex items-center gap-4 sm:gap-6">
+      <nav aria-label={t("nav.label")} class="hidden sm:block">
+        <ul class="flex items-center gap-6 font-mono text-sm">
           {navItems.map((item) => (
             <li>
               <a
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                class="block rounded-sm px-3 py-2 text-muted hover:bg-surface-2 hover:text-fg aria-[current=page]:text-accent"
+                href={localizePath(locale, item.path)}
+                aria-current={isActive(item.path) ? "page" : undefined}
+                class="text-muted transition-colors hover:text-fg aria-[current=page]:text-accent"
               >
                 {item.label}
               </a>
@@ -57,6 +43,33 @@ const isActive = (href: string) =>
           ))}
         </ul>
       </nav>
-    </details>
+
+      <LanguageSwitcher />
+
+      <details class="group relative sm:hidden">
+        <summary class="cursor-pointer list-none rounded-sm border border-line px-3 py-1.5 font-mono text-xs text-muted [&::-webkit-details-marker]:hidden">
+          <span class="group-open:hidden">{t("nav.menu")}</span>
+          <span class="hidden group-open:inline">{t("nav.close")}</span>
+        </summary>
+        <nav
+          aria-label={t("nav.label")}
+          class="absolute right-0 mt-2 w-48 rounded-md border border-line bg-surface p-2 shadow-lg"
+        >
+          <ul class="flex flex-col font-mono text-sm">
+            {navItems.map((item) => (
+              <li>
+                <a
+                  href={localizePath(locale, item.path)}
+                  aria-current={isActive(item.path) ? "page" : undefined}
+                  class="block rounded-sm px-3 py-2 text-muted hover:bg-surface-2 hover:text-fg aria-[current=page]:text-accent"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

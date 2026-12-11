@@ -5,6 +5,14 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  // English is unprefixed (/about), other locales are prefixed (/de/about).
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "de", "tr"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   // Fonts are downloaded at build time and served from our own output (D13).
   fonts: [
     {

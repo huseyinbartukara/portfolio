@@ -3,18 +3,23 @@ import { Font } from "astro:assets";
 
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import { getLocale, useTranslations } from "../i18n/utils";
 import "../styles/global.css";
 
 interface Props {
-  title: string;
-  description: string;
-  lang?: string;
+  /** Page title; the site title is appended. Omit on Home. */
+  title?: string;
+  description?: string;
 }
 
-const { title, description, lang = "en" } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const { title, description = t("site.description") } = Astro.props;
+const fullTitle = title ? `${title} | ${t("site.title")}` : t("site.title");
 ---
 
-<html lang={lang}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,7 +29,7 @@ const { title, description, lang = "en" } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-jetbrains-mono" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
   </head>
   <body class="flex min-h-screen flex-col">
     <Header />
