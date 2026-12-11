@@ -1,8 +1,12 @@
 ---
 headline: Von Web- und Mobile-Apps bis hinunter zur Hardware.
 timeline:
-  - title: Web- & Mobile-Entwickler
+  - period: 11/2022 – 08/2026
+    title: Web- & Mobile-Entwickler
     text: Webanwendungen mit React und TypeScript, mobile Apps mit React Native und Backends in C#.
+  - period: 12/2025 – 08/2026
+    title: Full-Stack-Entwickler
+    text: Full-Stack-Entwicklung über Frontend und Backend hinweg.
   - title: M.Sc. Embedded Systems
     text: Studium der eingebetteten Systeme — Mikrocontroller, Echtzeitsoftware und Hardware/Software-Codesign.
   - title: Heute
