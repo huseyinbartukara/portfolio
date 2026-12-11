@@ -49,12 +49,14 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 ### D7 — Netlify deploy budget
 
-2026-12-08 · accepted (numbers pending)
+2026-12-08 · accepted (numbers recorded 2026-12-11)
 
 - **Decision:** Production deploys only from `main`. If free-tier credits are tight, disable or limit deploy previews / branch deploys.
 - **Rationale:** Every CMS save is a commit → a deploy; the free tier must last the whole month.
-- **Free-tier numbers:** TBD — record the real values when the Netlify account is created (monthly credits/build minutes, cost per production deploy, cost per preview deploy).
 - **Note (2026-12-09):** Deploy previews and branch deploys are **off by default**; enable them only temporarily when needed. In the CMS, batch changes and publish them together (one commit/deploy for several edits) instead of saving each small change separately.
+- **First deploy (2026-12-11):** whole build request 19.4 s (build command 5.2 s, 15 pages, 17 files uploaded, 56 MB dependency cache stored).
+- **Free-tier numbers (2026-12-11, Netlify credit-based pricing docs):** Free plan = 300 credits/month, hard limit, never charged. Production deploy = 15 credits (→ at most 20 per month, minus traffic). Web bandwidth = 20 credits/GB, web requests = 2 credits per 10,000. Deploy previews, branch deploys and failed deploys are not metered (free). The docs do not say exactly what happens at 0 credits on Free (projects likely stop serving until the next month).
+- **Consequence:** Production deploys are the main cost, so the CMS rule above (batch edits, one publish) matters most. Deploy previews can be enabled when useful because they cost no credits.
 
 ### D8 — Lint and format scripts
 
@@ -65,13 +67,15 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 ### D9 — Node version
 
-2026-12-08 · accepted (Netlify pending)
+2026-12-08 · accepted (Netlify verified 2026-12-11)
 
 - **Decision:** Node 26 everywhere (local, `.nvmrc`, GitHub Actions, Netlify). If Netlify does not support 26, use the newest LTS it supports there and note it below.
 - **Netlify Node version:** Netlify docs say any version `nvm` can install is supported, and `.nvmrc` has the highest precedence — so `.nvmrc` (`26`) is the single source; no `NODE_VERSION` in `netlify.toml`.
 - **To verify on first deploy:** Netlify installs pnpm through corepack, which Node 26 no longer bundles. If the build fails at the pnpm step, change the build command to `npx pnpm@<version> install && npx pnpm@<version> build` (or use the newest LTS that bundles corepack) and record it here.
 - **Note (2026-12-09):** Do not wait for a failing deploy: since Netlify has no corepack with Node 26, `netlify.toml` uses from the start `command = "npx pnpm@<version> install && npx pnpm@<version> build"`, where `<version>` is the exact pnpm version the lockfile was created with (currently `12.26.0`, from `package.json` `"packageManager"`; `pnpm-lock.yaml` only records `lockfileVersion: '9.0'`). Keep both in sync when pnpm is upgraded. (`netlify.toml` change is a code change, done in a separate commit.)
 - **Caveat (2026-12-09):** Per Netlify docs, when `pnpm-lock.yaml` exists Netlify runs its own `pnpm install` through corepack **before** the build command, and the docs list no way to skip it. If corepack is unavailable in the build image, that step can fail before the `npx` command runs. Verify on the first real deploy. **Plan B** if it fails there: switch to the newest Node LTS that bundles corepack (`.nvmrc` + GitHub Actions) and record it here.
+
+- **Verified (2026-12-11, first deploy):** Netlify installs corepack itself (`Installing corepack@0.36.0` → `Enabling Node.js Corepack`) on Node 26.15.0 and runs its own `pnpm install` with pnpm 12.26.0 before the build command. The `npx pnpm@12.26.0 install --frozen-lockfile` in `netlify.toml` then finishes in ~30 ms (lockfile already satisfied). Plan B is not needed. The command is redundant but harmless; it may later be simplified to `npx pnpm@12.26.0 build`.
 
 ### D10 — Playwright browsers
 
@@ -165,6 +169,7 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 - **Decision:** The first Netlify deploy moves from M1 to the end of M2. M2 is first reviewed locally with `astro dev` at 360/768/1280 px; the site is deployed only after the design is approved.
 - **Rationale:** The owner wants to see and approve the design locally before publishing anything.
 - **Pending until then:** D9 (Netlify corepack / `npx pnpm` check, plan B) and D7 (free-tier numbers) are verified on this first deploy.
+- **Done (2026-12-11):** Design approved locally; first production deploy at `https://portfolio-54jo.netlify.app`. Project visibility had to be switched to public (new Netlify projects answered 401 with a team-login redirect). Checked live: `/`, `/de/`, `/tr/` and sub-pages return 200 with correct `lang`; `/olmayan-sayfa`, `/de/…`, `/tr/…` return 404 with the matching localized page (D24); fonts are served from the site itself (no third-party requests, D13).
 
 ### D23 — Fonts loaded with the Astro Fonts API
 
@@ -179,3 +184,24 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 - **Decision:** Astro i18n routing with `defaultLocale: "en"` and `prefixDefaultLocale: false`: English at `/…`, German at `/de/…`, Turkish at `/tr/…`. UI strings live in `src/i18n/ui.ts` (English keys are the source of truth; missing keys fail `astro check`). Each locale has a 404 page; Netlify serves `/de/404/` and `/tr/404/` for missing paths under those prefixes (`netlify.toml`), the root `404.html` otherwise. On 404 pages the language switcher links to the locale homes.
 - **Rationale:** Clean English URLs, one slug per page (D16), and the language switcher only swaps the prefix. Netlify 404 rules only apply when no file exists (shadowing), so real pages are never affected.
+
+### D25 — Gallery captions and summary limit
+
+2026-12-11 · accepted
+
+- **Decision:** Gallery captions are i18n but optional: each locale may have its own caption; if a DE/TR caption is empty, the English one is shown. The `summary ≤ 160 chars` limit applies to every locale and is enforced by the content schema.
+- **Rationale:** Less work for photos that need no translation. The summary is also the page meta description; longer text is cut off in search results (German tends to run longer, so keep it short).
+
+### D26 — Drafts vs. in-progress projects
+
+2026-12-11 · accepted
+
+- **Decision:** `draft: true` means the entry is not ready to publish (unfinished text, missing photos): it is never built in production, but is shown with a visible "DRAFT" label in `astro dev` and Netlify deploy previews / branch deploys (Netlify `CONTEXT` ≠ `production`). A project that is actually being worked on uses `status: in-progress` and is public with an "In progress" label (text, not color only, D21). M3 sample content includes one draft project to test this.
+- **Rationale:** The owner wants ongoing work to be visible as "in progress", which is what `status` is for; `draft` only hides unfinished content. Deploy previews cost no credits (D7), so drafts can be reviewed there before publishing.
+
+### D27 — No sample projects on the live site; e2e uses fixtures
+
+2026-12-11 · accepted
+
+- **Decision:** The live site starts with no projects; the owner adds real ones over time. Until then the Projects page and the Home featured section show an empty state. Sample projects (embedded, web, mobile, one draft; DE/TR translations partly missing) live in `tests/fixtures/projects` with placeholder images. `src/content.config.ts` reads `PROJECTS_DIR` (default `src/content/projects`); Playwright builds with `PROJECTS_DIR=./tests/fixtures/projects` into `dist-e2e/` and tests that build. Content files: `<root>/en/<slug>.md` (all fields, collection `projects`) and `<root>/<de|tr>/<slug>.md` (translatable fields only, collection `projectTranslations`).
+- **Rationale:** No fake content in public, while M3 features (list, filter, detail, fallback, drafts) are still tested end to end. The per-locale folder layout is provisional until the Sveltia i18n structure is decided in M4 (SPEC §7); only `src/content.config.ts` and `src/lib/projects.ts` depend on it.

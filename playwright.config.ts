@@ -23,11 +23,14 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], viewport: { width: 360, height: 740 }, isMobile: true },
     },
   ],
-  // Tests run against the production build; run `pnpm build` first.
+  // Tests run against a production build of the fixture content
+  // (tests/fixtures/projects, docs/decisions.md D27) in its own folder, so the
+  // real `dist/` is never touched. Always a fresh build: no server reuse.
   webServer: {
-    command: `pnpm preview --port ${PORT}`,
+    command: `pnpm astro build --outDir dist-e2e && pnpm astro preview --outDir dist-e2e --port ${PORT}`,
+    env: { PROJECTS_DIR: "./tests/fixtures/projects" },
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !isCI,
-    timeout: 60_000,
+    reuseExistingServer: false,
+    timeout: 180_000,
   },
 });

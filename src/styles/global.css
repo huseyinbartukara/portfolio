@@ -63,3 +63,54 @@
     }
   }
 }
+
+/* Markdown body of project pages (no typography plugin, D15). */
+@layer components {
+  .prose-content {
+    @apply max-w-prose text-base leading-relaxed text-fg;
+
+    & > * + * {
+      @apply mt-5;
+    }
+    & h2 {
+      @apply mt-10 text-2xl font-semibold tracking-tight;
+    }
+    & h3 {
+      @apply mt-8 text-xl font-semibold;
+    }
+    & a {
+      @apply text-accent underline underline-offset-4 hover:no-underline;
+    }
+    & ul {
+      @apply list-disc pl-6;
+    }
+    & ol {
+      @apply list-decimal pl-6;
+    }
+    & li + li {
+      @apply mt-1.5;
+    }
+    & blockquote {
+      @apply border-l-2 border-accent pl-4 text-muted;
+    }
+    & :not(pre) > code {
+      @apply rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[0.9em];
+    }
+    & pre {
+      @apply overflow-x-auto rounded-md border border-line p-4 font-mono text-sm leading-relaxed;
+    }
+    & img {
+      @apply rounded-md border border-line;
+    }
+    & hr {
+      @apply border-line;
+    }
+    & table {
+      @apply w-full border-collapse text-sm;
+    }
+    & th,
+    & td {
+      @apply border border-line px-3 py-2 text-left;
+    }
+  }
+}

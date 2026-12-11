@@ -1,0 +1,97 @@
+---
+// Projects list with category filter. The filter is progressive
+// enhancement: without JavaScript all projects are shown.
+import ProjectCard from "../components/projects/ProjectCard.astro";
+import { getLocale, useTranslations } from "../i18n/utils";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProjects } from "../lib/projects";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const projects = await getProjects(locale);
+
+const categories = ["embedded", "web", "mobile"] as const;
+const filters = [
+  { value: "all", label: t("projects.all") },
+  ...categories.map((c) => ({ value: c, label: t(`category.${c}`) })),
+];
+---
+
+<BaseLayout title={t("nav.projects")} description={t("projects.intro")}>
+  <header class="flex flex-col gap-3 pb-10">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">// projects</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{t("nav.projects")}</h1>
+    <p class="max-w-prose text-lg text-muted">{t("projects.intro")}</p>
+  </header>
+
+  {projects.length === 0 ? (
+    <p class="rounded-lg border border-dashed border-line p-8 text-center font-mono text-sm text-muted">
+      {t("projects.empty")}
+    </p>
+  ) : (
+    <div class="flex flex-col gap-6" data-project-list>
+      <div
+        role="group"
+        aria-label={t("projects.filterLabel")}
+        class="hidden flex-wrap gap-2 font-mono text-sm"
+        data-filters
+      >
+        {filters.map((f) => (
+          <button
+            type="button"
+            data-filter={f.value}
+            aria-pressed={f.value === "all" ? "true" : "false"}
+            class="cursor-pointer rounded-full border border-line px-3 py-1 text-muted transition-colors hover:text-fg aria-pressed:border-accent aria-pressed:text-accent"
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <li data-category={project.data.category}>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+
+      <p hidden data-no-match class="font-mono text-sm text-muted">
+        {t("projects.noMatch")}
+      </p>
+    </div>
+  )}
+</BaseLayout>
+
+<script>
+  const list = document.querySelector<HTMLElement>("[data-project-list]");
+  if (list) {
+    const bar = list.querySelector<HTMLElement>("[data-filters]")!;
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const items = [...list.querySelectorAll<HTMLElement>("[data-category]")];
+    const noMatch = list.querySelector<HTMLElement>("[data-no-match]")!;
+
+    const apply = (value: string) => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === value)));
+      let visible = 0;
+      for (const item of items) {
+        const show = value === "all" || item.dataset.category === value;
+        item.hidden = !show;
+        if (show) visible++;
+      }
+      noMatch.hidden = visible > 0;
+
+      // Keep the filter in the URL so it can be shared.
+      const url = new URL(location.href);
+      if (value === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", value);
+      history.replaceState(null, "", url);
+    };
+
+    buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter ?? "all")));
+    bar.classList.replace("hidden", "flex");
+
+    const initial = new URL(location.href).searchParams.get("category");
+    if (initial && buttons.some((b) => b.dataset.filter === initial)) apply(initial);
+  }
+</script>

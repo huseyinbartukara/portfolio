@@ -2,7 +2,17 @@ import { expect, test } from "@playwright/test";
 
 // SPEC §6 (M2): no horizontal scroll at 360 / 768 / 1280 px on any page.
 const widths = [360, 768, 1280];
-const paths = ["/", "/projects", "/about", "/contact", "/de/", "/tr/about", "/de/404/"];
+const paths = [
+  "/",
+  "/projects",
+  "/projects/stm32-can-logger",
+  "/de/projects/react-dashboard",
+  "/about",
+  "/contact",
+  "/de/",
+  "/tr/about",
+  "/de/404/",
+];
 
 test.describe("responsive layout", () => {
   // Widths are set explicitly, so one browser project is enough.

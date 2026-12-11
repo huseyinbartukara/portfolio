@@ -1,0 +1,10 @@
+---
+import { getProjectPaths } from "../../../lib/projects";
+import ProjectDetailView from "../../../views/ProjectDetailView.astro";
+
+export const getStaticPaths = () => getProjectPaths("tr");
+
+const { project } = Astro.props;
+---
+
+<ProjectDetailView project={project} />

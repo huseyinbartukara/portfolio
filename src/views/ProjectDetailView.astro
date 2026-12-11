@@ -1,0 +1,151 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+
+import Gallery from "../components/projects/Gallery.astro";
+import StatusBadge from "../components/projects/StatusBadge.astro";
+import YouTubeFacade from "../components/projects/YouTubeFacade.astro";
+import { getLocale, localizePath, useTranslations } from "../i18n/utils";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatMonth } from "../lib/format";
+import type { LocalizedProject } from "../lib/projects";
+
+interface Props {
+  project: LocalizedProject;
+}
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project.bodyEntry);
+
+const linkClass =
+  "inline-flex items-center gap-2 rounded-sm border px-4 py-2 font-mono text-sm transition-colors";
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <article class="flex flex-col gap-10">
+    <header class="flex flex-col gap-5">
+      <a
+        href={localizePath(locale, "/projects")}
+        class="font-mono text-sm text-muted transition-colors hover:text-accent"
+      >
+        <span aria-hidden="true">←</span>
+        {t("projects.back")}
+      </a>
+
+      <div class="flex flex-wrap items-center gap-3">
+        {data.draft && (
+          <span class="rounded-sm bg-accent px-2 py-0.5 font-mono text-xs font-medium text-accent-ink uppercase">
+            {t("project.draft")}
+          </span>
+        )}
+        <span class="font-mono text-xs tracking-widest text-accent uppercase">
+          {t(`category.${data.category}`)}
+        </span>
+        <StatusBadge status={data.status} />
+      </div>
+
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{data.title}</h1>
+      <p class="max-w-prose text-lg text-muted">{data.summary}</p>
+
+      {project.isFallback && (
+        <p
+          role="note"
+          data-fallback-note
+          class="max-w-prose rounded-md border border-line bg-surface px-4 py-3 font-mono text-xs text-muted"
+        >
+          {t("project.fallbackNote")}
+        </p>
+      )}
+
+      {(data.repoUrl || data.demoUrl) && (
+        <div class="flex flex-wrap gap-3">
+          {data.repoUrl && (
+            <a
+              href={data.repoUrl}
+              rel="noopener"
+              class:list={[
+                linkClass,
+                "border-accent text-accent hover:bg-accent hover:text-accent-ink",
+              ]}
+            >
+              {t("project.repo")} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {data.demoUrl && (
+            <a
+              href={data.demoUrl}
+              rel="noopener"
+              class:list={[linkClass, "border-line text-fg hover:border-accent hover:text-accent"]}
+            >
+              {t("project.demo")} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+
+    <Image
+      src={data.cover}
+      alt={data.coverAlt}
+      widths={[640, 960, 1280, 1600]}
+      sizes="(min-width: 1152px) 1088px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[16/9] w-full rounded-lg border border-line object-cover"
+    />
+
+    <div class="grid gap-10 lg:grid-cols-[1fr_16rem]">
+      <div class="prose-content min-w-0">
+        <Content />
+      </div>
+
+      <aside class="lg:order-last">
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-4 font-mono text-sm lg:grid-cols-1">
+          <div>
+            <dt class="text-xs tracking-widest text-subtle uppercase">{t("project.started")}</dt>
+            <dd class="text-fg">
+              <time datetime={data.date.toISOString().slice(0, 10)}>
+                {formatMonth(data.date, locale)}
+              </time>
+            </dd>
+          </div>
+          {data.updated && (
+            <div>
+              <dt class="text-xs tracking-widest text-subtle uppercase">{t("project.updated")}</dt>
+              <dd class="text-fg">
+                <time datetime={data.updated.toISOString().slice(0, 10)}>
+                  {formatMonth(data.updated, locale)}
+                </time>
+              </dd>
+            </div>
+          )}
+          {data.course && (
+            <div>
+              <dt class="text-xs tracking-widest text-subtle uppercase">{t("project.course")}</dt>
+              <dd class="text-fg">{data.course}</dd>
+            </div>
+          )}
+          {data.tags.length > 0 && (
+            <div class="col-span-2 lg:col-span-1">
+              <dt class="text-xs tracking-widest text-subtle uppercase">{t("project.tags")}</dt>
+              <dd>
+                <ul class="mt-1 flex flex-wrap gap-1.5 text-xs text-muted">
+                  {data.tags.map((tag) => (
+                    <li class="rounded-sm border border-line px-1.5 py-0.5">{tag}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </aside>
+    </div>
+
+    <Gallery items={data.gallery} />
+
+    {data.youtubeId && <YouTubeFacade id={data.youtubeId} title={data.title} />}
+  </article>
+</BaseLayout>
