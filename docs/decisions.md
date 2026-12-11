@@ -49,14 +49,14 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 ### D7 — Netlify deploy budget
 
-2026-12-08 · accepted (numbers pending)
+2026-12-08 · accepted (numbers recorded 2026-12-11)
 
 - **Decision:** Production deploys only from `main`. If free-tier credits are tight, disable or limit deploy previews / branch deploys.
 - **Rationale:** Every CMS save is a commit → a deploy; the free tier must last the whole month.
-- **Free-tier numbers:** TBD — record the real values when the Netlify account is created (monthly credits/build minutes, cost per production deploy, cost per preview deploy).
 - **Note (2026-12-09):** Deploy previews and branch deploys are **off by default**; enable them only temporarily when needed. In the CMS, batch changes and publish them together (one commit/deploy for several edits) instead of saving each small change separately.
-
-- **First deploy (2026-12-11):** whole build request 19.4 s (build command 5.2 s, 15 pages, 17 files uploaded, 56 MB dependency cache stored). Credit cost per deploy and the monthly allowance are still to be read from the Netlify billing/usage page.
+- **First deploy (2026-12-11):** whole build request 19.4 s (build command 5.2 s, 15 pages, 17 files uploaded, 56 MB dependency cache stored).
+- **Free-tier numbers (2026-12-11, Netlify credit-based pricing docs):** Free plan = 300 credits/month, hard limit, never charged. Production deploy = 15 credits (→ at most 20 per month, minus traffic). Web bandwidth = 20 credits/GB, web requests = 2 credits per 10,000. Deploy previews, branch deploys and failed deploys are not metered (free). The docs do not say exactly what happens at 0 credits on Free (projects likely stop serving until the next month).
+- **Consequence:** Production deploys are the main cost, so the CMS rule above (batch edits, one publish) matters most. Deploy previews can be enabled when useful because they cost no credits.
 
 ### D8 — Lint and format scripts
 
