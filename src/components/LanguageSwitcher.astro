@@ -6,7 +6,9 @@ import { getLocale, localizePath, stripLocale, useTranslations } from "../i18n/u
 
 const current = getLocale(Astro.currentLocale);
 const t = useTranslations(current);
-const path = stripLocale(Astro.url.pathname);
+// On a 404 page the original URL is unknown at build time, so link to the locale homes.
+const stripped = stripLocale(Astro.url.pathname);
+const path = /^\/404(\/|\.html)?$/.test(stripped) ? "/" : stripped;
 ---
 
 <nav aria-label={t("lang.label")}>

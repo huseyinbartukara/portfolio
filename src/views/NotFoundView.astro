@@ -1,0 +1,26 @@
+---
+// 404 page, shared by all locales. Netlify serves the matching locale's
+// version for missing paths under /de/ and /tr/ (netlify.toml).
+import { getLocale, localizePath, useTranslations } from "../i18n/utils";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<BaseLayout title={t("notFound.title")} noindex>
+  <section class="flex flex-col gap-4 py-12 sm:py-20">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">// error 404</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{t("notFound.title")}</h1>
+    <p class="max-w-prose text-lg text-muted">{t("notFound.text")}</p>
+    <p>
+      <a
+        href={localizePath(locale, "/")}
+        class="inline-flex items-center gap-2 rounded-sm border border-accent px-4 py-2 font-mono text-sm text-accent transition-colors hover:bg-accent hover:text-accent-ink"
+      >
+        <span aria-hidden="true">←</span>
+        {t("notFound.back")}
+      </a>
+    </p>
+  </section>
+</BaseLayout>

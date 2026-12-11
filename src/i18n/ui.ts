@@ -25,6 +25,9 @@ const en = {
   "footer.builtWith": "built with Astro",
   "home.tagline": "Embedded systems & web/mobile developer.",
   "common.comingSoon": "Coming soon.",
+  "notFound.title": "Page not found",
+  "notFound.text": "This page does not exist or has moved.",
+  "notFound.back": "Back to home",
 } as const;
 
 export type UIKey = keyof typeof en;
@@ -46,6 +49,9 @@ export const ui: Record<Locale, Record<UIKey, string>> = {
     "footer.builtWith": "gebaut mit Astro",
     "home.tagline": "Embedded Systems & Web-/Mobile-Entwickler.",
     "common.comingSoon": "Demnächst verfügbar.",
+    "notFound.title": "Seite nicht gefunden",
+    "notFound.text": "Diese Seite existiert nicht oder wurde verschoben.",
+    "notFound.back": "Zur Startseite",
   },
   tr: {
     "site.title": "Hüseyin Bartu Kara — Portfolyo",
@@ -62,5 +68,8 @@ export const ui: Record<Locale, Record<UIKey, string>> = {
     "footer.builtWith": "Astro ile yapıldı",
     "home.tagline": "Gömülü sistemler & web/mobil geliştirici.",
     "common.comingSoon": "Yakında.",
+    "notFound.title": "Sayfa bulunamadı",
+    "notFound.text": "Bu sayfa mevcut değil ya da taşınmış.",
+    "notFound.back": "Ana sayfaya dön",
   },
 };
