@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4321;
+// Not 4321, so a running `astro dev` is never reused instead of the production preview.
+const PORT = 4322;
 const isCI = !!process.env.CI;
 
 export default defineConfig({

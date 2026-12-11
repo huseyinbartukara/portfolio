@@ -5,3 +5,15 @@
 [build]
   command = "npx pnpm@12.26.0 install --frozen-lockfile && npx pnpm@12.26.0 build"
   publish = "dist"
+
+# Per-locale 404 pages (docs/decisions.md D24). Rules only apply to missing
+# paths (Netlify shadowing); everything else falls back to the root /404.html.
+[[redirects]]
+  from = "/de/*"
+  to = "/de/404/"
+  status = 404
+
+[[redirects]]
+  from = "/tr/*"
+  to = "/tr/404/"
+  status = 404

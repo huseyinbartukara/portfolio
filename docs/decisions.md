@@ -165,3 +165,17 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 - **Decision:** The first Netlify deploy moves from M1 to the end of M2. M2 is first reviewed locally with `astro dev` at 360/768/1280 px; the site is deployed only after the design is approved.
 - **Rationale:** The owner wants to see and approve the design locally before publishing anything.
 - **Pending until then:** D9 (Netlify corepack / `npx pnpm` check, plan B) and D7 (free-tier numbers) are verified on this first deploy.
+
+### D23 — Fonts loaded with the Astro Fonts API
+
+2026-12-11 · accepted
+
+- **Decision:** Inter (400/500/600/700) and JetBrains Mono (400/500) are configured in `astro.config.mjs` with `fontProviders.fontsource()`, subsets `latin` + `latin-ext` (Turkish/German characters). Astro downloads the files at build time and serves them from `dist/_astro/fonts`; Inter is preloaded.
+- **Rationale:** Meets D13 (no third-party font requests at runtime) without an extra npm dependency or font files committed to the repo.
+
+### D24 — i18n URLs and 404 pages
+
+2026-12-11 · accepted
+
+- **Decision:** Astro i18n routing with `defaultLocale: "en"` and `prefixDefaultLocale: false`: English at `/…`, German at `/de/…`, Turkish at `/tr/…`. UI strings live in `src/i18n/ui.ts` (English keys are the source of truth; missing keys fail `astro check`). Each locale has a 404 page; Netlify serves `/de/404/` and `/tr/404/` for missing paths under those prefixes (`netlify.toml`), the root `404.html` otherwise. On 404 pages the language switcher links to the locale homes.
+- **Rationale:** Clean English URLs, one slug per page (D16), and the language switcher only swaps the prefix. Netlify 404 rules only apply when no file exists (shadowing), so real pages are never affected.
