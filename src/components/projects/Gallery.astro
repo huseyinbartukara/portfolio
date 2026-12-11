@@ -1,0 +1,138 @@
+---
+// Photo gallery with a <dialog> lightbox. Without JavaScript each thumbnail
+// links to the full-size image.
+import { getImage, Image } from "astro:assets";
+
+import { getLocale, useTranslations } from "../../i18n/utils";
+import type { ProjectData } from "../../lib/projects";
+
+interface Props {
+  items: ProjectData["gallery"];
+}
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+const { items } = Astro.props;
+
+const photos = await Promise.all(
+  items.map(async (item) => ({
+    ...item,
+    full: await getImage({ src: item.image, width: 1600, format: "webp" }),
+  })),
+);
+---
+
+{photos.length > 0 && (
+  <section aria-labelledby="gallery-heading" class="flex flex-col gap-4">
+    <h2 id="gallery-heading" class="font-mono text-sm tracking-widest text-subtle uppercase">
+      {t("project.gallery")}
+    </h2>
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-gallery>
+      {photos.map((photo, i) => (
+        <li>
+          <figure class="flex flex-col gap-2">
+            <a
+              href={photo.full.src}
+              data-lightbox-index={i}
+              data-full={photo.full.src}
+              data-alt={photo.alt}
+              data-caption={photo.caption ?? ""}
+              class="block overflow-hidden rounded-md border border-line bg-surface-2 transition-colors hover:border-accent/50"
+            >
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 640px) 33vw, 50vw"
+                class="aspect-[4/3] size-full object-cover"
+              />
+            </a>
+            {photo.caption && (
+              <figcaption class="font-mono text-xs text-muted">{photo.caption}</figcaption>
+            )}
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <dialog
+      data-lightbox
+      aria-label={t("project.gallery")}
+      class="m-auto max-h-[95vh] max-w-[95vw] overflow-visible bg-transparent p-0 text-fg backdrop:bg-black/85"
+    >
+      <figure class="flex flex-col items-center gap-3">
+        <img
+          data-lightbox-img
+          src=""
+          alt=""
+          class="max-h-[80vh] max-w-[92vw] rounded-md object-contain"
+        />
+        <figcaption data-lightbox-caption class="font-mono text-sm text-muted" />
+      </figure>
+      <div class="mt-3 flex items-center justify-center gap-2 font-mono text-sm">
+        <button type="button" data-lightbox-prev class="lightbox-btn">
+          <span aria-hidden="true">←</span>
+          <span class="sr-only">{t("lightbox.prev")}</span>
+        </button>
+        <button type="button" data-lightbox-close class="lightbox-btn" autofocus>
+          {t("lightbox.close")}
+        </button>
+        <button type="button" data-lightbox-next class="lightbox-btn">
+          <span aria-hidden="true">→</span>
+          <span class="sr-only">{t("lightbox.next")}</span>
+        </button>
+      </div>
+    </dialog>
+  </section>
+)}
+
+<style>
+  @reference "../../styles/global.css";
+
+  .lightbox-btn {
+    @apply cursor-pointer rounded-sm border border-line bg-surface px-3 py-1.5 text-muted transition-colors hover:border-accent hover:text-accent;
+  }
+</style>
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("dialog[data-lightbox]")) {
+    const section = dialog.closest("section");
+    const links = [
+      ...(section?.querySelectorAll<HTMLAnchorElement>("[data-lightbox-index]") ?? []),
+    ];
+    const img = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]")!;
+    const caption = dialog.querySelector<HTMLElement>("[data-lightbox-caption]")!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      img.src = link.dataset.full ?? link.href;
+      img.alt = link.dataset.alt ?? "";
+      caption.textContent = link.dataset.caption ?? "";
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        show(i);
+        dialog.showModal();
+      }),
+    );
+
+    dialog.querySelector("[data-lightbox-close]")?.addEventListener("click", () => dialog.close());
+    dialog
+      .querySelector("[data-lightbox-prev]")
+      ?.addEventListener("click", () => show(current - 1));
+    dialog
+      .querySelector("[data-lightbox-next]")
+      ?.addEventListener("click", () => show(current + 1));
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+    });
+    // Click on the backdrop closes the dialog.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

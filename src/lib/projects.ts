@@ -84,3 +84,11 @@ export async function getProjects(locale: Locale): Promise<LocalizedProject[]> {
     })
     .sort(byNewest);
 }
+
+/** getStaticPaths() for the project detail route of one locale. */
+export async function getProjectPaths(locale: Locale) {
+  return (await getProjects(locale)).map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}

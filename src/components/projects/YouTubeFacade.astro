@@ -1,0 +1,54 @@
+---
+// Click-to-load YouTube embed (D17). Nothing is requested from YouTube until
+// the visitor clicks: no thumbnail from i.ytimg.com either (GDPR, D13 spirit).
+import { getLocale, useTranslations } from "../../i18n/utils";
+
+interface Props {
+  id: string;
+  title: string;
+}
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+const { id, title } = Astro.props;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+---
+
+<section aria-labelledby="video-heading" class="flex flex-col gap-4">
+  <h2 id="video-heading" class="font-mono text-sm tracking-widest text-subtle uppercase">
+    {t("project.video")}
+  </h2>
+  <div
+    data-youtube
+    data-src={embedUrl}
+    data-title={title}
+    class="relative aspect-video overflow-hidden rounded-lg border border-line bg-surface"
+  >
+    <button
+      type="button"
+      class="group absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-3 text-muted hover:text-fg"
+    >
+      <span
+        aria-hidden="true"
+        class="flex size-16 items-center justify-center rounded-full border-2 border-accent text-2xl text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink"
+      >
+        ▶
+      </span>
+      <span class="font-mono text-sm">{t("project.videoPlay")}</span>
+      <span class="px-4 text-center font-mono text-xs text-subtle">{t("project.videoNote")}</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>("[data-youtube]")) {
+    box.querySelector("button")?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = box.dataset.src ?? "";
+      iframe.title = box.dataset.title ?? "YouTube";
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.className = "absolute inset-0 size-full";
+      box.replaceChildren(iframe);
+    });
+  }
+</script>
