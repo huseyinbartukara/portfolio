@@ -7,7 +7,9 @@ timeline:
   - period: 12/2025 – 08/2026
     title: Full-Stack-Entwickler
     text: Full-Stack-Entwicklung über Frontend und Backend hinweg.
-  - title: M.Sc. Embedded Systems
+  - period: 10/2026 –
+    title: M.Sc. Embedded Systems
+    place: TU Chemnitz
     text: Studium der eingebetteten Systeme — Mikrocontroller, Echtzeitsoftware und Hardware/Software-Codesign.
   - title: Heute
     text: Beide Welten verbinden — Firmware nah an der Hardware und die Apps, die mit ihr sprechen.
