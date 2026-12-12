@@ -11,6 +11,13 @@ export const languageNames: Record<Locale, string> = {
   tr: "Türkçe",
 };
 
+/** Open Graph `og:locale` values (language_TERRITORY). */
+export const ogLocales: Record<Locale, string> = {
+  en: "en_US",
+  de: "de_DE",
+  tr: "tr_TR",
+};
+
 const en = {
   "site.title": "Hüseyin Bartu Kara — Portfolio",
   "site.description": "Portfolio of Hüseyin Bartu Kara — embedded systems and web/mobile projects.",
