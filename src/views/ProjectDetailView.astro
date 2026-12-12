@@ -24,7 +24,12 @@ const linkClass =
   "inline-flex items-center gap-2 rounded-sm border px-4 py-2 font-mono text-sm transition-colors";
 ---
 
-<BaseLayout title={data.title} description={data.summary}>
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  image={{ src: data.cover, alt: data.coverAlt }}
+  ogType="article"
+>
   <article class="flex flex-col gap-10">
     <header class="flex flex-col gap-5">
       <a
