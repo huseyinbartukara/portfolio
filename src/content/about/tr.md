@@ -7,7 +7,9 @@ timeline:
   - period: 12/2025 – 08/2026
     title: Full-stack geliştirici
     text: Frontend ve backend uçtan uca full-stack geliştirme.
-  - title: M.Sc. Gömülü Sistemler
+  - period: 10/2026 –
+    title: M.Sc. Gömülü Sistemler
+    place: TU Chemnitz
     text: Gömülü sistemler yüksek lisansı — mikrodenetleyiciler, gerçek zamanlı yazılım ve donanım/yazılım ortak tasarımı.
   - title: Şimdi
     text: İki dünyayı birleştirmek — donanıma yakın firmware ve onunla konuşan uygulamalar.
