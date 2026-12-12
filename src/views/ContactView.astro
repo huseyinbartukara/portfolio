@@ -1,4 +1,5 @@
 ---
+import CvLink from "../components/CvLink.astro";
 import { getLocale, useTranslations } from "../i18n/utils";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { socialLinks } from "../lib/settings";
@@ -29,4 +30,10 @@ const t = useTranslations(getLocale(Astro.currentLocale));
       </li>
     ))}
   </ul>
+
+  <p class="pt-8">
+    <CvLink class="inline-flex items-center gap-2 rounded-sm border border-line px-5 py-2.5 font-mono text-sm text-fg transition-colors hover:border-accent hover:text-accent">
+      <span aria-hidden="true">↓</span>
+    </CvLink>
+  </p>
 </BaseLayout>
