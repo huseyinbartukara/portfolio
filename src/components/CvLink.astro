@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { getLocale, useTranslations } from "../i18n/utils";
+import { getCv } from "../lib/settings";
+
+type Props = HTMLAttributes<"a">;
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const cv = getCv(locale);
+// Language of the file, not of the page (English when falling back).
+const fileLang = cv.isFallback ? "en" : locale;
+---
+
+<a
+  {...Astro.props}
+  href={cv.href}
+  hreflang={fileLang}
+  type="application/pdf"
+  download={`Huseyin-Bartu-Kara-CV-${fileLang.toUpperCase()}.pdf`}
+  data-cv-link
+  data-cv-lang={fileLang}
+>
+  {t("cv.download")}
+  {cv.isFallback && <span class="text-subtle">{` (${t("cv.englishOnly")})`}</span>}
+  <slot />
+</a>

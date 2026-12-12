@@ -145,10 +145,21 @@ collections:
     label: Settings
     files:
       - name: site
-        label: Contact links
+        label: Contact links & CV
         file: src/data/settings.json
         format: json
         fields:
           - { name: email, label: Email, widget: string, pattern: ['^\S+@\S+\.\S+$', 'Must be an email address'] }
           - { name: linkedin, label: LinkedIn URL, widget: string, pattern: ['^https?://', 'Must start with https://'] }
           - { name: github, label: GitHub URL, widget: string, pattern: ['^https?://', 'Must start with https://'] }
+          - name: cv
+            label: CV (PDF)
+            widget: object
+            hint: >-
+              One PDF per language. English is required and is shown when a language has no CV.
+              No phone number or home address in the PDF: the repository is public (D19).
+            fields:
+              # Files go to public/cv and are served at /cv/<file> (SPEC §2).
+              - { name: en, label: English CV, widget: file, accept: 'application/pdf,.pdf', media_folder: /public/cv, public_folder: /cv }
+              - { name: de, label: German CV, widget: file, accept: 'application/pdf,.pdf', media_folder: /public/cv, public_folder: /cv, required: false }
+              - { name: tr, label: Turkish CV, widget: file, accept: 'application/pdf,.pdf', media_folder: /public/cv, public_folder: /cv, required: false }

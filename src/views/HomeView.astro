@@ -1,4 +1,5 @@
 ---
+import CvLink from "../components/CvLink.astro";
 import ProjectCard from "../components/projects/ProjectCard.astro";
 import { getLocale, localizePath, useTranslations } from "../i18n/utils";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -30,6 +31,9 @@ const button =
       >
         {t("home.ctaProjects")} <span aria-hidden="true">→</span>
       </a>
+      <CvLink class={`${button} border-line text-fg hover:border-accent hover:text-accent`}>
+        <span aria-hidden="true">↓</span>
+      </CvLink>
       <a
         href={localizePath(locale, "/contact")}
         class:list={[button, "border-line text-fg hover:border-accent hover:text-accent"]}

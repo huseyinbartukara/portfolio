@@ -1,5 +1,10 @@
 {
   "email": "huseyinbartukara@gmail.com",
   "linkedin": "https://www.linkedin.com/in/huseyinbartukara/",
-  "github": "https://github.com/huseyinbartukara"
+  "github": "https://github.com/huseyinbartukara",
+  "cv": {
+    "en": "/cv/cv-en.pdf",
+    "de": "/cv/cv-de.pdf",
+    "tr": "/cv/cv-tr.pdf"
+  }
 }

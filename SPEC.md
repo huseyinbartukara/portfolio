@@ -107,7 +107,6 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 Each question is tagged with the milestone it blocks and must be resolved (and recorded in `docs/decisions.md`) before that milestone starts.
 
-- **[M5]** DE/TR CV translation: who reviews the German version for correctness?
 - **[Later]** Impressum/Datenschutz: is it really only required with a custom domain or analytics? Check German requirements.
 
-Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21; gallery captions and summary limit → D25; drafts in previews → D26; CMS sign-in → D28; Sveltia i18n structure → D29.
+Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21; gallery captions and summary limit → D25; drafts in previews → D26; CMS sign-in → D28; Sveltia i18n structure → D29; SEO setup → D31; DE/TR CV review and CV files → D32.
