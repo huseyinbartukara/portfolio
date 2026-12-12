@@ -1,6 +1,6 @@
 ---
 title: Test Test
-summary: Bu bir test projesidir
+summary: Bu bir test projesidir deneme deneme
 category: web
 status: in-progress
 date: 2026-12-12
