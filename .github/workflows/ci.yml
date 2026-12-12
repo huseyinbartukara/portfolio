@@ -38,6 +38,13 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Phone/address scan of the built site, PDF text included (D19).
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Personal data check
+        run: pnpm check:pii
+
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
 

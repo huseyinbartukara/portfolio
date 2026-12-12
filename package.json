@@ -15,7 +15,8 @@
     "typecheck": "astro check",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:pii": "node scripts/check-pii.mjs dist"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
