@@ -226,3 +226,10 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 - **Decision:** `public/admin/index.html` loads `@sveltia/cms` from unpkg, pinned to an exact version and upgraded by hand. It is not an npm dependency. Project images upload to `src/assets/projects` and are referenced by a path relative to the entry file (`../../../assets/projects/<file>`), so `image()` in the content schema resolves them (D14).
 - **Rationale:** The admin is a static page outside the Astro build, so it needs no bundling. Pinning stops an upstream release from changing the editor without notice.
+
+### D31 — SEO: production URL, canonical, hreflang, OG and sitemap
+
+2026-12-12 · accepted
+
+- **Decision:** `site` in `astro.config.mjs` is the production URL (`https://portfolio-54jo.netlify.app`); it is the only place to change when a custom domain is added. Every indexable page has a canonical link and `hreflang` alternates (`en`, `de`, `tr`, `x-default` → English) on that domain, also in deploy previews. URLs end with a slash, like the language switcher and the sitemap. Open Graph and Twitter tags come from the page title and description; project pages add the cover as a 1200 px JPEG `og:image` (`og:type` `article`). Other pages have no share image for now. `@astrojs/sitemap` writes `sitemap-index.xml` + `sitemap-0.xml` (the SPEC's `sitemap.xml`) with `hreflang` alternates and without the noindex 404 pages; drafts are never built in production (D26), so they are not listed. `robots.txt` is built from `src/pages/robots.txt.ts`, disallows `/admin/` and links the sitemap.
+- **Rationale:** One source for the domain avoids wrong absolute URLs. Canonical links to production keep preview URLs out of search results. JPEG is the most widely supported format for link previews.
