@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.7.4/schema/sveltia-cms.json
+# Sveltia CMS config. Field rules mirror src/content.config.ts and
+# src/lib/settings.ts; keep them in sync. Decisions: docs/decisions.md D28-D30.
+
+backend:
+  name: github
+  repo: huseyinbartukara/portfolio
+  branch: main
+  # sveltia-cms-auth Worker on Cloudflare, GitHub App sign-in (D28).
+  base_url: https://sveltia-cms-auth.huseyinbartukara-388.workers.dev
+
+# Default upload folder. Projects override it below.
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+# Zod .optional() does not accept "" or null, so leave empty fields out.
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+i18n:
+  structure: multiple_folders
+  locales: [en, de, tr]
+  default_locale: en
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: title
+    summary: "{{title}} · {{category}} · {{status}}"
+    sortable_fields: [date, title, category, status]
+    # Uploads go to src/assets (D14); the path is relative to
+    # src/content/projects/<locale>/<slug>.md so image() resolves it.
+    media_folder: /src/assets/projects
+    public_folder: ../../../assets/projects
+    i18n: true
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - name: summary
+        label: Summary
+        widget: text
+        hint: One or two sentences, at most 160 characters.
+        maxlength: 160
+        i18n: true
+        required: [en]
+      - name: category
+        label: Category
+        widget: select
+        options: [embedded, web, mobile]
+      - name: status
+        label: Status
+        widget: select
+        options:
+          - { label: Planned, value: planned }
+          - { label: In progress, value: in-progress }
+          - { label: Done, value: done }
+        default: in-progress
+      - { name: date, label: Date, widget: datetime, type: date }
+      - { name: updated, label: Updated, widget: datetime, type: date, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: course, label: Course, widget: string, required: false }
+      - { name: cover, label: Cover image, widget: image }
+      - { name: coverAlt, label: Cover alt text, widget: string, i18n: true, required: [en] }
+      - name: gallery
+        label: Gallery
+        label_singular: Image
+        widget: list
+        required: false
+        # Same items and order in every locale; only the text is translated (D29).
+        i18n: duplicate
+        fields:
+          - { name: image, label: Image, widget: image }
+          - { name: alt, label: Alt text, widget: string, i18n: true, required: [en] }
+          - { name: caption, label: Caption, widget: string, i18n: true, required: false }
+      - name: repoUrl
+        label: Repository URL
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Must start with https://']
+      - name: demoUrl
+        label: Demo URL
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Must start with https://']
+      - name: youtubeId
+        label: YouTube video ID
+        widget: string
+        required: false
+        hint: The 11 characters after "v=" in the video URL.
+        pattern: ['^[\w-]{11}$', 'YouTube video id (11 characters)']
+      - { name: featured, label: Featured on Home, widget: boolean, default: false }
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        hint: Drafts are hidden on the live site (D26).
+      - { name: body, label: Body, widget: markdown, i18n: true, required: false }
+
+  - name: pages
+    label: Pages
+    i18n: true
+    files:
+      - name: about
+        label: About
+        file: src/content/about/{{locale}}.md
+        format: frontmatter
+        i18n: true
+        media_folder: /src/assets/about
+        public_folder: ../../assets/about
+        fields:
+          - { name: headline, label: Headline, widget: string, i18n: true }
+          - name: timeline
+            label: Timeline
+            label_singular: Step
+            widget: list
+            i18n: true
+            required: false
+            fields:
+              - { name: period, label: Period, widget: string, required: false, i18n: true }
+              - { name: title, label: Title, widget: string, i18n: true }
+              - { name: place, label: Place, widget: string, required: false, i18n: true }
+              - { name: text, label: Text, widget: text, required: false, i18n: true }
+          - name: skills
+            label: Skills
+            label_singular: Skill group
+            widget: list
+            i18n: true
+            required: false
+            fields:
+              - { name: group, label: Group, widget: string, i18n: true }
+              - { name: items, label: Items, widget: list, i18n: true }
+          - { name: photo, label: Profile photo, widget: image, required: false }
+          - { name: photoAlt, label: Photo alt text, widget: string, required: false, i18n: true }
+          - { name: body, label: Bio, widget: markdown, i18n: true }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Contact links
+        file: src/data/settings.json
+        format: json
+        fields:
+          - { name: email, label: Email, widget: string, pattern: ['^\S+@\S+\.\S+$', 'Must be an email address'] }
+          - { name: linkedin, label: LinkedIn URL, widget: string, pattern: ['^https?://', 'Must start with https://'] }
+          - { name: github, label: GitHub URL, widget: string, pattern: ['^https?://', 'Must start with https://'] }
