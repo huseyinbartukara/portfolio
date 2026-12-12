@@ -25,7 +25,7 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
   - UI strings in translation files for all 3 locales.
   - Content: EN required; DE/TR optional per entry. Missing translation → show EN content with a small "Not available in German/Turkish" note.
   - Language switcher keeps the current page. `hreflang` + `lang` attributes set.
-- **Admin (CMS):** Sveltia CMS at `/admin`, GitHub backend, i18n enabled (multiple files or single-file per entry), collections: `projects`, `pages/about` (singleton), `settings` (social links, CV files). Image uploads go to the repo under `src/assets` (D14). Usable on mobile.
+- **Admin (CMS):** Sveltia CMS at `/admin`, GitHub backend, i18n enabled (`multiple_folders`, D29), collections: `projects`, `pages/about` (singleton), `settings` (social links, CV files). Image uploads go to the repo under `src/assets` (D14). Usable on mobile.
 - **Design:** dark, technical/engineering theme: near-black background, one accent color (green `#4ADE80`, D21), monospace font for labels/metadata (self-hosted Inter + JetBrains Mono, D13), subtle grid or circuit-trace background motif, generous spacing. Fully responsive (320 px → desktop). Respects `prefers-reduced-motion`.
 - **Hosting:** Netlify free tier, new account, default `*.netlify.app` subdomain.
 
@@ -107,9 +107,7 @@ Status: draft v0.2 (2026-12-09). Source of truth once the repo exists: `SPEC.md`
 
 Each question is tagged with the milestone it blocks and must be resolved (and recorded in `docs/decisions.md`) before that milestone starts.
 
-- **[M4]** Sveltia auth needs a Cloudflare account for `sveltia-cms-auth`: which account, who creates it?
-- **[M4]** Sveltia i18n file structure: one file per locale vs. one file with all locales (decide after testing the editor on mobile).
 - **[M5]** DE/TR CV translation: who reviews the German version for correctness?
 - **[Later]** Impressum/Datenschutz: is it really only required with a custom domain or analytics? Check German requirements.
 
-Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21; gallery captions and summary limit → D25; drafts in previews → D26.
+Resolved: repository name and visibility → `docs/decisions.md` D5; featured projects → D12; fonts → D13; image folder → D14; body format → D15; slug → D16; YouTube embed → D17; Lighthouse in CI → D18; CV PDF check (DoD #9) → D19; profile photo → D20; accent color → D21; gallery captions and summary limit → D25; drafts in previews → D26; CMS sign-in → D28; Sveltia i18n structure → D29.

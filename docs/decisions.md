@@ -205,3 +205,24 @@ Format: **ID — Title** · date · status, then Decision / Rationale.
 
 - **Decision:** The live site starts with no projects; the owner adds real ones over time. Until then the Projects page and the Home featured section show an empty state. Sample projects (embedded, web, mobile, one draft; DE/TR translations partly missing) live in `tests/fixtures/projects` with placeholder images. `src/content.config.ts` reads `PROJECTS_DIR` (default `src/content/projects`); Playwright builds with `PROJECTS_DIR=./tests/fixtures/projects` into `dist-e2e/` and tests that build. Content files: `<root>/en/<slug>.md` (all fields, collection `projects`) and `<root>/<de|tr>/<slug>.md` (translatable fields only, collection `projectTranslations`).
 - **Rationale:** No fake content in public, while M3 features (list, filter, detail, fallback, drafts) are still tested end to end. The per-locale folder layout is provisional until the Sveltia i18n structure is decided in M4 (SPEC §7); only `src/content.config.ts` and `src/lib/projects.ts` depend on it.
+
+### D28 — CMS sign-in via GitHub App and `sveltia-cms-auth`
+
+2026-12-12 · accepted
+
+- **Decision:** `/admin` signs in through the owner's own free Cloudflare account, which runs the `sveltia-cms-auth` Worker. The Worker uses a GitHub App (not an OAuth App) installed only on the `portfolio` repository with Contents read/write. The Worker's `ALLOWED_DOMAINS` is set to the Netlify hostname. The Worker URL is set as `backend.base_url` in `public/admin/config.yml`.
+- **Rationale:** A GitHub App only reaches the repositories it is installed on, and its tokens expire and are renewed automatically. An OAuth App would ask for access to all repositories. Netlify Identity is deprecated (SPEC §3).
+
+### D29 — Sveltia i18n structure: `multiple_folders`
+
+2026-12-12 · accepted
+
+- **Decision:** Projects use the `multiple_folders` structure (`src/content/projects/<locale>/<slug>.md`), which is the layout from D27. Fields that are not translated use `i18n: false`, so DE/TR files hold only translated text. The gallery list uses `i18n: duplicate`, with translatable `alt`/`caption` subfields, so items stay in the same order in every locale. About uses a file collection with `src/content/about/{{locale}}.md`. Empty optional fields are left out of the output (`omit_empty_optional_fields`) so that Zod `.optional()` accepts them.
+- **Rationale:** No changes are needed in `src/content.config.ts` or `src/lib/projects.ts`. If the editor turns out to be hard to use on mobile, this can be revisited after the M4 phone test.
+
+### D30 — Sveltia loaded from a pinned CDN version; uploads in `src/assets`
+
+2026-12-12 · accepted
+
+- **Decision:** `public/admin/index.html` loads `@sveltia/cms` from unpkg, pinned to an exact version and upgraded by hand. It is not an npm dependency. Project images upload to `src/assets/projects` and are referenced by a path relative to the entry file (`../../../assets/projects/<file>`), so `image()` in the content schema resolves them (D14).
+- **Rationale:** The admin is a static page outside the Astro build, so it needs no bundling. Pinning stops an upstream release from changing the editor without notice.
