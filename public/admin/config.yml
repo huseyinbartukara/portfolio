@@ -6,7 +6,8 @@ backend:
   name: github
   repo: huseyinbartukara/portfolio
   branch: main
-  # base_url: Cloudflare Worker URL of sveltia-cms-auth (D28), added after setup.
+  # sveltia-cms-auth Worker on Cloudflare, GitHub App sign-in (D28).
+  base_url: https://sveltia-cms-auth.huseyinbartukara-388.workers.dev
 
 # Default upload folder. Projects override it below.
 media_folder: src/assets/uploads
